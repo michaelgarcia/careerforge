@@ -1,6 +1,6 @@
 # Using CareerForge
 
-Talk to CareerForge in plain language. You never need to know a command or agent name: describe what's going on and it picks the right workflow. Each section below shows things you can say, plus the optional slash-command shortcut in parentheses for when you already know what you want.
+Talk to CareerForge in plain language. You never need to know a command or agent name: describe what's going on and it picks the right workflow. Each section below shows things you can say, plus the optional slash-command shortcut in parentheses for when you already know what you want (all of them: [Shortcuts](#shortcuts-optional)).
 
 When you open a session, CareerForge checks your workspace (sources, profile, preferences, active applications) and opens with where things stand. Say "hi" or "help" any time to see that again.
 
@@ -106,6 +106,10 @@ Watches the career pages in `user_data/config/company_targets.yaml` (copy `templ
 
 An interactive HTML report of the LinkedIn pipeline: score distribution, scope performance, tiers and filter reasons.
 
+![LinkedIn pipeline dashboard](analytics_demo.png)
+
+*354 jobs collected across 5 search scopes → 287 hard-filtered → 67 LLM-scored → 6 top matches surfaced.*
+
 ---
 
 ## 7. Track applications
@@ -128,6 +132,35 @@ A research report of 5–8 role categories that fit your profile, starting from 
 
 ---
 
+## Shortcuts (optional)
+
+You never need these: describe what you want in plain English and CareerForge routes it. They're shortcuts for when you already know what you want.
+
+| Command | What it does |
+|---------|-------------|
+| `/start` | Where things stand right now, and what you can do next |
+| `/setup` | One-time setup: create `user_data/`, install Python packages, copy data from the old layout |
+| `/build-kb` | Ingest all sources in `user_data/knowledge_base/sources/` and build your profile |
+| `/setup-preferences` | Configure job search filters interactively or from free-form text |
+| `/north-star` | Define or refresh your positioning, ranked role lenses, and forward trajectory |
+| `/capture-story [transcript]` | Capture a new achievement (interactive or extraction mode) |
+| `/kb-check` | Read-only health check: unprocessed sources, missing metrics, stale files |
+| `/score [URL]` | Score a job posting against your profile and preferences |
+| `/resume [URL]` | Generate a tailored resume for a job posting |
+| `/cover-letter [URL]` | Generate a tailored cover letter for a job posting |
+| `/research-company [name or URL]` | Research a company (mission, news, culture) and save it for reuse |
+| `/prep [URL]` | Interview loop prep: rounds and interviewers, questions per round, story bank (`/prep [URL] comp` for offer research) |
+| `/scan [--bootstrap]` | Run the LinkedIn scanner: sync, filter, score, and report top matches |
+| `/scan-companies` | Scan configured company career pages for new postings |
+| `/analytics` | Generate an interactive HTML analytics dashboard from the jobs database |
+| `/explore` | Discover best-fit roles from your profile across the current job market |
+| `/track [update]` | Update the application tracker (e.g. "I submitted to Stripe") |
+| `/status` | Overview of your job search pipeline, grouped by status |
+| `/journal [company]` | Append a dated note to a company or application journal |
+| `/update` | Back up `user_data/`, then update CareerForge from GitHub safely |
+
+---
+
 ## Your data and updates
 
 > "Update CareerForge" · "Is there a new version?" (`/update`)
@@ -136,6 +169,7 @@ A research report of 5–8 role categories that fit your profile, starting from 
 - **Every update backs it up first**, to `~/CareerForge-backups/careerforge_<date>.zip` (the newest 3 are kept; the log is `update_log.txt` there). Then it shows what's new and any **Action needed** notes from `CHANGELOG.md`, and fast-forwards with `git merge --ff-only --no-overwrite-ignore`, which stops rather than write over a file of yours.
 - **Restore:** unzip a backup into the CareerForge folder; it recreates `user_data/` as it was. Run `python scripts/backup_workspace.py` any time for an extra backup.
 - **Older installs** (before November 2026) kept data in top-level `knowledge_base/`, `config/`, `postings/`, `output/` and `data/`. The first session after updating copies it into `user_data/` with `scripts/migrate_to_user_data.py` (copy only, verified by checksum) and leaves the old folders for you to delete.
+- **Sync it to the cloud (optional):** keep `user_data/` in OneDrive, iCloud or Dropbox by making it a folder link. Windows: `mklink /J user_data "<synced folder>"`; macOS: `ln -s "<synced folder>" user_data`.
 - **Don't** delete the folder and clone it again to fix something: that deletes `user_data/` too.
 
 ## Where things go
@@ -177,6 +211,21 @@ python scripts/linkedin/analytics.py
 ```
 
 ## How it's built
+
+```mermaid
+flowchart LR
+  SRC["Your documents<br/>user_data/knowledge_base/sources/"] -->|build-kb| EV[("Profile + narrative<br/>evidence")]
+  CS["capture-story"] --> EV
+  EV -->|north-star| FR[("North star, variants, memories<br/>framing only")]
+  PR[("preferences.yaml")]
+  EV --> SK{{"Skills: score, resume, cover-letter,<br/>research-company, prep, scan, explore"}}
+  FR --> SK
+  PR --> SK
+  SK -->|specialized agents| OUT[("user_data/output/ and user_data/postings/")]
+  TR["track, journal, status"] --> OUT
+  HOOK["Session start check"] --> ST["start skill:<br/>state + routing"]
+  ST -.->|plain-language requests| SK
+```
 
 - **Skills** (`.claude/skills/<name>/SKILL.md`) are the entry points: one per workflow, matched to what you say by their descriptions. The interview-style ones (capture-story, north-star, setup-preferences) and the `prep` coordinator run in your conversation; the rest hand the work to a specialized agent.
 - **Setup and updates:** the `setup` skill creates `user_data/` and installs packages; the `update` skill backs up and updates safely. Scripts find `user_data/` through `scripts/paths.py`.

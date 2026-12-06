@@ -1,135 +1,225 @@
-# CareerForge
+<div align="center">
 
-Job searching manually is slow, inconsistent, and doesn't scale. CareerForge is a personal AI job search system powered by Claude Code. It automates the full search lifecycle — daily LinkedIn discovery with hard-filtering and LLM scoring, tailored resumes and cover letters generated in minutes, and deep interview preparation including company research and a personal story bank — all grounded in your verified career profile.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <img src="docs/assets/banner-light.svg" alt="CareerForge: your next job, forged from your real career." width="100%">
+</picture>
 
----
+<br>
 
-## Install
+**Your AI job search partner. It finds the roles worth your time, writes applications that sound like you,<br>and preps you for every interview, using only what you've actually done.**
 
-You need two free apps: **Claude Desktop** and **Git**. No terminal is required.
+<br>
 
-1. **Install Claude Desktop** from **https://claude.com/download**. CareerForge runs in its **Code** tab.
-   > Claude.ai Projects (Cowork) is not supported: it can't run scripts or write files, and CareerForge needs both.
-2. **Install Git** from **https://git-scm.com/downloads** (Windows: "Git for Windows"; on a Mac, typing `git` in Terminal offers to install it).
-3. **Get CareerForge.** In Claude Desktop, open the **Code** tab, choose any folder (for example `Documents`), and say:
-   > "Clone https://github.com/michaelgarcia/careerforge into a folder called CareerForge."
+[![License: MIT](https://img.shields.io/badge/license-MIT-f97316?style=flat-square)](LICENSE)
+![Runs in Claude Desktop](https://img.shields.io/badge/runs%20in-Claude%20Desktop-d97757?style=flat-square)
+![No coding needed](https://img.shields.io/badge/no%20coding-needed-2ea44f?style=flat-square)
+![Your data in a private folder](https://img.shields.io/badge/your%20data-private%20folder-555?style=flat-square)
 
-   Comfortable with a terminal? `git clone https://github.com/michaelgarcia/careerforge.git CareerForge` does the same.
-4. **Start a new session in the `CareerForge` folder** and say **"hi"**. The first time, CareerForge offers a one-minute setup: it creates your private `user_data/` folder and installs the Python packages it needs (it installs Python too, with your OK, if it's missing).
+[What it does](#-what-careerforge-does-for-you) · [How it works](#-how-it-works) · [Get started](#-get-started)
 
----
-
-## First-time setup (after installation)
-
-In a session in the CareerForge folder, say:
-
-> **"I'm ready to get started"**
-
-Every session starts with a quick check of your workspace, so CareerForge already knows what's there: no documents yet, documents but no profile, a profile that's out of date, or active interviews. It walks you through building your profile from your resume and career documents, setting up your job search filters, and running your first scan, all in one conversation.
-
-After setup, just talk to CareerForge in plain English. You never need to know a command:
-
-- *"Find me jobs in machine learning"*
-- *"I want to apply to [paste URL]"*
-- *"I have an interview at AnyCompany next week"*
-- *"What's my application status?"*
-- *"Is my profile up to date?"*
-- *"They made me an offer, is it any good?"*
-
-See [docs/usage.md](docs/usage.md) for everything you can ask.
+</div>
 
 ---
 
-## What it looks like in practice
+## ✨ What CareerForge does for you
 
-![Analytics Demo](docs/analytics_demo.png)
+<table>
+<tr>
+<td width="50%" valign="top">
 
-*354 jobs collected across 5 search scopes → 287 hard-filtered → 67 LLM-scored → **6 top matches surfaced automatically***
+### 📝 Applications that sound like you
+
+A resume and cover letter tailored to each posting in minutes, plus answers to the tricky application questions. Every line comes from your real experience, so it reads like you at your best.
+
+> 💬 *"Tailor my resume for this posting."*
+
+</td>
+<td width="50%" valign="top">
+
+### 🔎 New jobs come to you
+
+CareerForge searches LinkedIn and the career pages of the companies you're watching, drops the roles that break your dealbreakers, and ranks the rest. Run it whenever you like, or have it run every morning.
+
+> 💬 *"Find me new jobs."*
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🎯 Know which jobs are worth it
+
+Paste any posting and get a fit score with clear reasons, a check against every requirement, and an honest apply-or-skip call, plus the gaps you'd want to close.
+
+> 💬 *"Is this a good fit?"*
+
+</td>
+<td width="50%" valign="top">
+
+### 🎤 Walk into every interview prepared
+
+Company research, the shape of the interview loop, likely questions for each round matched to your own stories, and a story bank to rehearse from.
+
+> 💬 *"I have an interview at Acme on Tuesday."*
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🧭 Discover where you fit best
+
+See which roles suit your background in today's market, with real postings, pay ranges and work-life balance. Then sharpen a positioning statement that guides everything else.
+
+> 💬 *"What roles fit me?"*
+
+</td>
+<td width="50%" valign="top">
+
+### 📋 Never lose track
+
+Every application, its stage, how long since you last heard, and what to follow up on, along with your notes from each recruiter call.
+
+> 💬 *"What should I follow up on?"*
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+### 💰 Negotiate with confidence
+
+When an offer arrives, get pay research for the role and location so you know what's fair and where to push.
+
+> 💬 *"They made me an offer. Is it any good?"*
+
+</td>
+</tr>
+</table>
 
 ---
 
-## Architecture
+## 🔥 How it works
+
+<table>
+<tr>
+<td width="33%" valign="top" align="center">
+
+### 📂
+**1. Share your story**
+
+Drop in your resume, LinkedIn profile, reviews and project write-ups. CareerForge turns them into one career profile.
+
+</td>
+<td width="33%" valign="top" align="center">
+
+### 🧭
+**2. Set your direction**
+
+Tell it where you want to work, your salary floor and the kinds of roles you want.
+
+</td>
+<td width="33%" valign="top" align="center">
+
+### 💬
+**3. Just ask**
+
+Ask in plain English, like you would a career coach. There are no commands to learn.
+
+</td>
+</tr>
+</table>
 
 ```mermaid
 flowchart LR
-  SRC["Your documents<br/>user_data/knowledge_base/sources/"] -->|build-kb| EV[("Profile + narrative<br/>evidence")]
-  CS["capture-story"] --> EV
-  EV -->|north-star| FR[("North star, variants, memories<br/>framing only")]
-  PR[("preferences.yaml")]
-  EV --> SK{{"Skills: score, resume, cover-letter,<br/>research-company, prep, scan, explore"}}
-  FR --> SK
-  PR --> SK
-  SK -->|specialized agents| OUT[("user_data/output/ and user_data/postings/")]
-  TR["track, journal, status"] --> OUT
-  HOOK["Session start check"] --> ST["start skill:<br/>state + routing"]
-  ST -.->|plain-language requests| SK
+  A["📂 Your documents<br/>resume · LinkedIn · reviews"] --> B["🧠 Your career profile<br/>every fact traced to its source"]
+  B --> H{{"⚒️ CareerForge"}}
+  P["🧭 Your goals<br/>location · salary · roles"] --> H
+  H --> C["🔎 Find jobs"]
+  H --> D["🎯 Score fit"]
+  H --> E["📝 Write applications"]
+  H --> F["🎤 Prep interviews"]
+  H --> G["🧭 Explore roles"]
+  classDef hub fill:#f97316,stroke:#c2410c,color:#ffffff,font-weight:bold
+  class H hub
 ```
 
-- **Evidence vs. framing.** Only your profile and narrative supply facts. The north star, resume variants and your memories decide emphasis and wording, never facts (`SOUL.md`).
-- **Skills are the entry points.** You talk; the `start` skill routes. Interview-style work runs in your conversation, and heavy work runs in one of 8 specialized agents with its own context.
-- **Shared rules live once.** `.claude/reference/` holds the scoring rubric, achievement format, output naming and more; every agent reads the same copy.
+### 🛡️ Built on trust
 
-Details: [docs/usage.md](docs/usage.md).
+<table>
+<tr>
+<td width="33%" valign="top">
 
----
+**✅ Never makes things up**
 
-## Slash Commands (optional)
+Every claim in a resume or cover letter traces back to one of your own documents. If you haven't done it, CareerForge won't say you have. It tells you where your gaps are instead.
 
-You never need these: describe what you want in plain English and CareerForge routes it. They're shortcuts for when you already know what you want.
+</td>
+<td width="33%" valign="top">
 
-| Command | What it does |
-|---------|-------------|
-| `/build-kb` | Ingest all sources in `user_data/knowledge_base/sources/` and build your profile |
-| `/setup-preferences` | Configure job search filters interactively or from free-form text |
-| `/capture-story [transcript]` | Capture a new achievement (interactive or extraction mode) |
-| `/resume [URL]` | Generate a tailored resume for a job posting |
-| `/cover-letter [URL]` | Generate a tailored cover letter for a job posting |
-| `/score [URL]` | Score a job posting against your profile and preferences |
-| `/prep [URL]` | Interview loop prep: rounds and interviewers, questions per round, story bank (`/prep [URL] comp` for offer research) |
-| `/track [update]` | Update the application tracker (e.g. "I submitted to Stripe") |
-| `/status` | Overview of your job search pipeline, grouped by status |
-| `/scan [--bootstrap]` | Run the LinkedIn scanner: sync, filter, score, and report top matches |
-| `/explore` | Discover best-fit roles from your profile across the current job market |
-| `/north-star` | Define or refresh your positioning, ranked role lenses, and forward trajectory |
-| `/scan-companies` | Scan configured company career pages for new postings |
-| `/journal [company]` | Append a dated note to a company or application journal |
-| `/analytics` | Generate an interactive HTML analytics dashboard from the jobs database |
-| `/research-company [name or URL]` | Research a company (mission, news, culture) and save it for reuse |
-| `/kb-check` | Read-only health check: unprocessed sources, missing metrics, stale files |
-| `/start` | Where things stand right now, and what you can do next |
-| `/setup` | One-time setup: create `user_data/`, install Python packages, copy data from the old layout |
-| `/update` | Back up `user_data/`, then update CareerForge from GitHub safely |
+**🔒 Private by design**
+
+Your documents and applications live in one private folder on your computer. They are never added to the project or published to GitHub, and updates never touch them.
+
+</td>
+<td width="33%" valign="top">
+
+**🗣️ Your voice, not a template**
+
+CareerForge chooses and frames your real experience for each role. It never swaps in a generic persona or inflates titles and numbers.
+
+</td>
+</tr>
+</table>
 
 ---
 
-## Design Principles
+## 🚀 Get started
 
-**Files over databases.** At this scale (one candidate, hundreds of job postings), structured files on disk beat a database every time.
+> [!NOTE]
+> **What you need:** a paid Claude plan (Pro or higher) and two free apps. Setup takes about ten minutes, and you don't need a terminal.
 
-**Prompt engineering over code.** The agents' intelligence lives in their system prompts. Invest time in prompt refinement — orchestration code should be minimal glue.
+1. **Install Claude Desktop** from **https://claude.com/download**. CareerForge runs in its **Code** tab.
+2. **Install Git** from **https://git-scm.com/downloads** (on Windows, "Git for Windows"; on a Mac, typing `git` in Terminal offers to install it).
+3. **Get CareerForge.** In Claude Desktop, open the **Code** tab, choose any folder (for example `Documents`), and say:
+   > *"Clone https://github.com/michaelgarcia/careerforge into a folder called CareerForge."*
 
-**Source provenance.** The KB builder tracks where every fact came from. When a resume claims "increased revenue by 40%," you can trace it to the source document.
+   <details><summary>Prefer a terminal?</summary>
 
-**Keep it simple.** Resist adding infrastructure or dependencies unless the benefit is clear and immediate. Complexity is a cost — pay it only when you must.
+   ```
+   git clone https://github.com/michaelgarcia/careerforge.git CareerForge
+   ```
+   </details>
+4. **Start a new session in the `CareerForge` folder and say "hi".** The first time, CareerForge offers a one-minute setup: it creates your private `user_data/` folder and installs what it needs (including Python, with your OK).
+5. **Add your career documents** to `user_data/knowledge_base/sources/`: resumes, your LinkedIn PDF, performance reviews, project write-ups. Then say *"Build my profile."*
+
+> [!IMPORTANT]
+> Use the **Code** tab of Claude Desktop. Claude.ai Projects (Cowork) can't run scripts or write files, and CareerForge needs both.
+
+### 💬 Then start wherever you are
+
+- 🌱 **Just getting started?** *"Build my profile from my resume"* · *"Set up my job filters"*
+- 🔎 **Looking for roles?** *"Find me new jobs"* · *"What roles fit my background?"*
+- 🎯 **Found a posting?** *"Score this job: [link]"* · *"I want to apply to [link]"*
+- 🎤 **Got an interview?** *"I have an interview at Acme on Tuesday"* · *"Research Acme for me"*
+- 📋 **Keeping track?** *"I applied to Stripe"* · *"What should I follow up on?"*
+- 💰 **Got an offer?** *"They made me an offer. Is it any good?"*
+
+No profile yet? You can still score a posting or prep for an interview right away, and add your history later. Say **"help"** any time to see where things stand. The [usage guide](docs/usage.md) lists everything you can ask, plus optional shortcuts.
 
 ---
 
-## Your data stays yours
+## 🔒 Your data and updates
 
-Everything personal (your documents, profile, preferences, applications, generated resumes, the jobs database) lives in **one folder, `user_data/`**. It is gitignored and has no files from the repo inside it, so it is never uploaded and an update has nothing there to change. The rest of the folder is the product, and it's the same for everyone.
+- **Everything personal lives in `user_data/`.** It's the only folder worth backing up.
+- **To update, say *"update CareerForge."*** It backs up your data first, shows what's new, then updates.
 
-- **Back up or move it:** `user_data/` is the only folder worth copying. Power users can keep it in OneDrive, iCloud or Dropbox by making `user_data` a folder link (Windows: `mklink /J user_data "<synced folder>"`; macOS: `ln -s "<synced folder>" user_data`).
-- **Never delete the CareerForge folder and clone it again to fix a problem.** That deletes `user_data/` too. Ask CareerForge to fix it, or restore from a backup (below).
+> [!WARNING]
+> Never delete the CareerForge folder and clone it again to fix a problem: that deletes your data too. Ask CareerForge to fix it, or restore a backup.
 
-## Updating
+Backups, restoring, syncing to the cloud and upgrading older installs: see [Your data and updates](docs/usage.md#your-data-and-updates).
 
-Say **"update CareerForge"**. It:
+## 📚 Learn more
 
-1. backs up `user_data/` to `~/CareerForge-backups/` (outside the repo; the newest 3 are kept),
-2. shows what's new, plus any **Action needed** notes from [CHANGELOG.md](CHANGELOG.md),
-3. updates with a fast-forward that refuses to overwrite any of your files,
-4. installs new Python packages if needed, then asks you to start a new session.
-
-To restore a backup, unzip it into the CareerForge folder: it recreates `user_data/` exactly as it was.
-
-**Upgrading from an install before November 2026?** Your data was in `knowledge_base/`, `config/`, `postings/`, `output/` and `data/`. After updating, start a new session: CareerForge copies it into `user_data/`, verifies every file, and leaves the old folders for you to delete.
+[Usage guide](docs/usage.md) · [What's new](CHANGELOG.md) · [MIT License](LICENSE)
