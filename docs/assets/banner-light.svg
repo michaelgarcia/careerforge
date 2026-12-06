@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="CareerForge. Your next job, forged from your real career.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffaf4"/>
+      <stop offset="1" stop-color="#fbeee2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="225" cy="210" r="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff8a3d" stop-opacity="0.22"/>
+      <stop offset="0.6" stop-color="#ff8a3d" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ember" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffa23a"/>
+      <stop offset="1" stop-color="#e8470f"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3f4b"/>
+      <stop offset="1" stop-color="#1f232b"/>
+    </linearGradient>
+    <linearGradient id="emberText" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f08a1c"/>
+      <stop offset="1" stop-color="#e2470f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="360" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="28" fill="url(#glow)"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="358.5" rx="27.5" fill="none" stroke="#f1dcc8" stroke-width="1.5"/>
+
+  <!-- Sparks rising from the anvil -->
+  <g fill="#f07a1f">
+    <circle cx="262" cy="104" r="3.2" opacity="0.9"/>
+    <circle cx="292" cy="82" r="2.4" opacity="0.7"/>
+    <circle cx="178" cy="96" r="2.6" opacity="0.75"/>
+    <circle cx="310" cy="128" r="2" opacity="0.6"/>
+    <circle cx="150" cy="122" r="1.8" opacity="0.5"/>
+    <circle cx="246" cy="62" r="1.8" opacity="0.55"/>
+  </g>
+
+  <!-- Spark star -->
+  <path d="M225 66 Q229 116 268 120 Q229 124 225 174 Q221 124 182 120 Q221 116 225 66 Z" fill="url(#ember)"/>
+
+  <!-- Anvil -->
+  <path d="M110 186 Q160 176 186 176 L330 176 L330 206 L296 206 Q282 224 286 246 L310 246 L310 272 L150 272 L150 246 L174 246 Q178 224 164 210 Q136 204 110 186 Z" fill="url(#steel)"/>
+  <rect x="186" y="176" width="144" height="6" rx="3" fill="#ff8a3d" opacity="0.85"/>
+
+  <!-- Wordmark -->
+  <text x="390" y="176" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="88" font-weight="700" letter-spacing="-1.5">
+    <tspan fill="#1f232b">Career</tspan><tspan fill="url(#emberText)">Forge</tspan>
+  </text>
+
+  <!-- Punchline -->
+  <text x="392" y="236" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="500" fill="#3a3530">Your next job, forged from your real career.</text>
+
+  <!-- What it does -->
+  <text x="394" y="290" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600" xml:space="preserve" letter-spacing="2.2" fill="#8a7d70">FIND JOBS  ·  SCORE FIT  ·  TAILOR APPLICATIONS  ·  PREP INTERVIEWS</text>
+</svg>

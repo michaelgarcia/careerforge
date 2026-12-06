@@ -2,6 +2,11 @@
 
 Newest first. An entry with **Action needed** asks for a one-time step; the `update` skill shows these and carries them out with your OK.
 
+## 2026-12-06: A friendlier README
+
+- The README now leads with what CareerForge does for a job seeker, how it works and how to get started, under a new banner (`docs/assets/`).
+- The slash-command list, the architecture diagram, the dashboard screenshot and the cloud-sync tip moved to `docs/usage.md`. The design principles were dropped from the README; `SOUL.md` covers them.
+
 ## 2026-11-25: Personal data moves to `user_data/`; plugin install removed
 
 - Everything personal now lives in one gitignored folder, `user_data/` (`knowledge_base/`, `config/`, `postings/`, `output/`, `data/` inside it, same names as before). The repo has no files there, so updates can never change your data.
