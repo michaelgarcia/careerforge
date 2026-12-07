@@ -16,7 +16,7 @@
 ![No coding needed](https://img.shields.io/badge/no%20coding-needed-2ea44f?style=flat-square)
 ![Your data in a private folder](https://img.shields.io/badge/your%20data-private%20folder-555?style=flat-square)
 
-[What it does](#-what-careerforge-does-for-you) · [How it works](#-how-it-works) · [Get started](#-get-started)
+[What it does](#-what-careerforge-does-for-you) · [Get started](#-get-started) · [How it works](#-how-it-works)
 
 </div>
 
@@ -100,32 +100,69 @@ When an offer arrives, get pay research for the role and location so you know wh
 
 ---
 
+## 🚀 Get started
+
+> [!NOTE]
+> **What you need:** a paid Claude plan (Pro or higher) and two free apps. Setup takes about ten minutes, and you don't need a terminal.
+
+1. **Install Claude Desktop** from **https://claude.com/download**. CareerForge runs in its **Code** tab.
+2. **Install Git** from **https://git-scm.com/downloads** (on Windows, "Git for Windows"; on a Mac, typing `git` in Terminal offers to install it).
+3. **Get CareerForge.** In Claude Desktop, open the **Code** tab, choose any folder (for example `Documents`), and say:
+   > *"Clone https://github.com/michaelgarcia/careerforge into a folder called CareerForge."*
+
+   <details><summary>Prefer a terminal?</summary>
+
+   ```
+   git clone https://github.com/michaelgarcia/careerforge.git CareerForge
+   ```
+   </details>
+4. **Start a new session in the `CareerForge` folder and say "hi"**, or just ask for what you need. The first time, CareerForge offers a one-minute setup: it creates your private `user_data/` folder and installs what it needs (including Python, with your OK).
+
+> [!IMPORTANT]
+> Use the **Code** tab of Claude Desktop. Claude.ai Projects (Cowork) can't run scripts or write files, and CareerForge needs both.
+
+That's it. From here, you [just ask](#-how-it-works).
+
+---
+
 ## 🔥 How it works
+
+### 💬 Just ask
+
+Ask in plain English, like you would a career coach. There are no commands to learn and nothing to fill in first. Paste a posting, name a company, or say what's going on. If a request needs something CareerForge doesn't have yet, it tells you and offers to set it up.
+
+- 🔎 **Looking for roles?** *"Find me new jobs"* · *"What roles fit my background?"*
+- 🎯 **Found a posting?** *"Score this job: [link]"* · *"I want to apply to [link]"*
+- 🎤 **Got an interview?** *"I have an interview at Acme on Tuesday"* · *"Research Acme for me"*
+- 📋 **Keeping track?** *"I applied to Stripe"* · *"What should I follow up on?"*
+- 💰 **Got an offer?** *"They made me an offer. Is it any good?"*
+
+Say **"help"** any time to see where things stand. The [usage guide](docs/usage.md) lists everything you can ask, plus optional shortcuts.
+
+### ⚒️ The more it knows, the better it gets
+
+You can start without any of this. But this is where the results come from: every resume, fit score and interview prep is built from your story and aimed at your direction. CareerForge helps you build both, and you can add to them any time.
 
 <table>
 <tr>
-<td width="33%" valign="top" align="center">
+<td width="50%" valign="top">
 
-### 📂
-**1. Share your story**
+### 📂 Share your story
 
-Drop in your resume, LinkedIn profile, reviews and project write-ups. CareerForge turns them into one career profile.
+Drop whatever you have into one folder, `user_data/knowledge_base/sources/` (it appears after the first-time setup): resumes, your LinkedIn PDF, performance reviews, project write-ups, talk slides. PDF, Word, text or images, no tidying needed. Then say *"Build my profile."*
 
-</td>
-<td width="33%" valign="top" align="center">
-
-### 🧭
-**2. Set your direction**
-
-Tell it where you want to work, your salary floor and the kinds of roles you want.
+Remembered a project that isn't written down? Say *"I worked on…"* and CareerForge interviews you for the details.
 
 </td>
-<td width="33%" valign="top" align="center">
+<td width="50%" valign="top">
 
-### 💬
-**3. Just ask**
+### 🧭 Set your direction
 
-Ask in plain English, like you would a career coach. There are no commands to learn.
+Tell it what you want, in a sentence:
+
+> 💬 *"Remote or Chicago, $180k minimum, staff-level AI roles, no crypto."*
+
+Not sure yet? Once your story is in, ask *"What roles fit me?"* CareerForge maps the roles that suit your background, then helps you sharpen your positioning.
 
 </td>
 </tr>
@@ -133,9 +170,9 @@ Ask in plain English, like you would a career coach. There are no commands to le
 
 ```mermaid
 flowchart LR
-  A["📂 Your documents<br/>resume · LinkedIn · reviews"] --> B["🧠 Your career profile<br/>every fact traced to its source"]
-  B --> H{{"⚒️ CareerForge"}}
-  P["🧭 Your goals<br/>location · salary · roles"] --> H
+  Y["💬 You ask<br/>in plain English"] --> H{{"⚒️ CareerForge"}}
+  S["📂 Your story<br/>every fact traced to its source"] -. tailors .-> H
+  P["🧭 Your direction<br/>location · salary · roles"] -. aims .-> H
   H --> C["🔎 Find jobs"]
   H --> D["🎯 Score fit"]
   H --> E["📝 Write applications"]
@@ -172,41 +209,6 @@ CareerForge chooses and frames your real experience for each role. It never swap
 </td>
 </tr>
 </table>
-
----
-
-## 🚀 Get started
-
-> [!NOTE]
-> **What you need:** a paid Claude plan (Pro or higher) and two free apps. Setup takes about ten minutes, and you don't need a terminal.
-
-1. **Install Claude Desktop** from **https://claude.com/download**. CareerForge runs in its **Code** tab.
-2. **Install Git** from **https://git-scm.com/downloads** (on Windows, "Git for Windows"; on a Mac, typing `git` in Terminal offers to install it).
-3. **Get CareerForge.** In Claude Desktop, open the **Code** tab, choose any folder (for example `Documents`), and say:
-   > *"Clone https://github.com/michaelgarcia/careerforge into a folder called CareerForge."*
-
-   <details><summary>Prefer a terminal?</summary>
-
-   ```
-   git clone https://github.com/michaelgarcia/careerforge.git CareerForge
-   ```
-   </details>
-4. **Start a new session in the `CareerForge` folder and say "hi".** The first time, CareerForge offers a one-minute setup: it creates your private `user_data/` folder and installs what it needs (including Python, with your OK).
-5. **Add your career documents** to `user_data/knowledge_base/sources/`: resumes, your LinkedIn PDF, performance reviews, project write-ups. Then say *"Build my profile."*
-
-> [!IMPORTANT]
-> Use the **Code** tab of Claude Desktop. Claude.ai Projects (Cowork) can't run scripts or write files, and CareerForge needs both.
-
-### 💬 Then start wherever you are
-
-- 🌱 **Just getting started?** *"Build my profile from my resume"* · *"Set up my job filters"*
-- 🔎 **Looking for roles?** *"Find me new jobs"* · *"What roles fit my background?"*
-- 🎯 **Found a posting?** *"Score this job: [link]"* · *"I want to apply to [link]"*
-- 🎤 **Got an interview?** *"I have an interview at Acme on Tuesday"* · *"Research Acme for me"*
-- 📋 **Keeping track?** *"I applied to Stripe"* · *"What should I follow up on?"*
-- 💰 **Got an offer?** *"They made me an offer. Is it any good?"*
-
-No profile yet? You can still score a posting or prep for an interview right away, and add your history later. Say **"help"** any time to see where things stand. The [usage guide](docs/usage.md) lists everything you can ask, plus optional shortcuts.
 
 ---
 
