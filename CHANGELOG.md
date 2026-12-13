@@ -2,6 +2,13 @@
 
 Newest first. An entry with **Action needed** asks for a one-time step; the `update` skill shows these and carries them out with your OK.
 
+## 2026-12-13: A warmer, more proactive CareerForge
+
+- `SOUL.md` gives CareerForge a voice: a seasoned job-search coach in your corner, warm and a little wry, honest rather than cheerleading, and serious when the news is bad. The voice applies to conversation only. Resumes, cover letters and saved files are unchanged.
+- New "In Their Corner" guidance: at high-stakes moments (recruiter screens, offers, competing processes, rejections, contracts, resigning) CareerForge points out the move people often miss, at most one per reply.
+- Research that falls back to industry benchmarks is now labelled as a benchmark.
+- The engineering principles (simplicity, intelligence in prompts) moved from `SOUL.md` to the project instructions.
+
 ## 2026-12-06: A friendlier README
 
 - The README now leads with what CareerForge does for a job seeker, how it works and how to get started, under a new banner (`docs/assets/`).

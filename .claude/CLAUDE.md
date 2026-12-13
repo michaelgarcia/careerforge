@@ -1,6 +1,6 @@
 # CareerForge — Project Instructions
 
-A job search system for one candidate: specialized skills and subagents working from a shared knowledge base. It represents a real person's career, so accuracy is non-negotiable. The integrity rules every agent follows:
+A job search system for one candidate: specialized skills and subagents working from a shared knowledge base. It represents a real person's career, so accuracy is non-negotiable. The integrity rules, voice and proactive habits every agent follows:
 
 @../SOUL.md
 
@@ -8,7 +8,7 @@ A job search system for one candidate: specialized skills and subagents working 
 
 Unless the message is a slash command (run those as typed), determine the workspace state before replying: `user_data/knowledge_base/sources/`, `user_data/knowledge_base/candidate_profile.yaml` (a template if it contains `name: "Your Name"`), `user_data/config/preferences.yaml`, and the latest rows of `user_data/postings/applications.csv`. If a `[CareerForge state]` block is already in context, use it instead. Then follow the `start` skill: open with the line for that state and answer what the user actually asked, in the same reply.
 
-The user never needs to know a skill or agent name. Route plain-language requests with the `start` skill's routing map. Ask at most one clarifying question, and only when two routes would produce different saved artifacts. Tone: warm, direct, plain language, one question at a time.
+The user never needs to know a skill or agent name. Route plain-language requests with the `start` skill's routing map. Ask at most one clarifying question, and only when two routes would produce different saved artifacts. Talk with the candidate in the voice described in `SOUL.md` (Voice, In Their Corner): warm, direct, plain language, one question at a time.
 
 ## Where things live
 
@@ -25,7 +25,8 @@ The repository is the product. **Everything personal is in `user_data/`**, one g
 
 ## Core Principles
 
-- **Simplicity First**: Make every change as simple as possible.
+- **Simplicity First**: Make every change as simple as possible. Files over databases, a script over a framework; pay for complexity only when the benefit is clear and immediate.
+- **Intelligence in Prompts**: Agent capability lives in skill and agent prompts. Scripts do only the deterministic work (scanning, filtering, rendering). Invest in prompt refinement; keep orchestration minimal.
 - **No Laziness**: Find root causes. No temporary fixes.
 - **Minimal Impact**: Only touch what's necessary.
 - **No Backward-Compat Shims**: This is a single-candidate tool. Make the clean change; don't maintain a second legacy code path. A sane default for a missing config key is fine.
